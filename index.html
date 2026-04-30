@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cmahya Video Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- WELCOME OVERLAY -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <h1 class="welcome-text">Welcome Cmahya</h1>
+        <p class="welcome-subtext">Koleksi Film Masha and the Bear</p>
+        <p class="welcome-subtext">Streaming Seru Masha and the Bear di Sini!</p>
+    </div>
+
+    <!-- PREMIUM MODAL -->
+    <div class="modal-overlay" id="premiumModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <i class="fas fa-crown"></i>
+                <h2>Upgrade ke Premium</h2>
+                <p>Tonton semua episode tanpa batas dengan kualitas terbaik!</p>
+            </div>
+            <div class="premium-plans">
+                <div class="plan-card">
+                    <div class="plan-name">Silver</div>
+                    <div class="plan-price">Rp 29.000<span>/bulan</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Semua video</li>
+                        <li><i class="fas fa-check"></i> Kualitas 720p</li>
+                        <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Download offline</li>
+                    </ul>
+                    <button class="plan-btn" data-plan="silver">Pilih Silver</button>
+                </div>
+                <div class="plan-card popular">
+                    <div class="plan-badge">Populer</div>
+                    <div class="plan-name">Gold</div>
+                    <div class="plan-price">Rp 49.000<span>/bulan</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Semua video</li>
+                        <li><i class="fas fa-check"></i> Kualitas 1080p</li>
+                        <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                        <li><i class="fas fa-check"></i> Download offline</li>
+                    </ul>
+                    <button class="plan-btn" data-plan="gold">Pilih Gold</button>
+                </div>
+                <div class="plan-card">
+                    <div class="plan-badge best">Best Value</div>
+                    <div class="plan-name">Platinum</div>
+                    <div class="plan-price">Rp 99.000<span>/3 bulan</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Semua video</li>
+                        <li><i class="fas fa-check"></i> Kualitas 4K</li>
+                        <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                        <li><i class="fas fa-check"></i> Download offline</li>
+                        <li><i class="fas fa-check"></i> Early access episode baru</li>
+                    </ul>
+                    <button class="plan-btn" data-plan="platinum">Pilih Platinum</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOCKED PREMIUM MODAL -->
+    <div class="modal-overlay" id="blockedModal">
+        <div class="modal-content modal-small">
+            <div class="blocked-content">
+                <i class="fas fa-lock"></i>
+                <h2>Konten Premium</h2>
+                <p>Video ini hanya bisa ditonton oleh pengguna Premium. Upgrade sekarang!</p>
+                <div class="blocked-actions">
+                    <button class="plan-btn btn-upgrade" id="btnUpgradeFromBlocked"><i class="fas fa-crown"></i> Upgrade Sekarang</button>
+                    <button class="plan-btn btn-cancel" id="btnCloseBlocked">Nanti Saja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">Berhasil!</span>
+    </div>
+
+    <!-- NAVBAR -->
+    <header id="mainHeader">
+        <nav class="nav-container">
+            <a href="#" class="nav-item active" data-section="home"><i class="fas fa-home"></i> Home</a>
+            <a href="#" class="nav-item" data-section="videos"><i class="fas fa-play-circle"></i> Videos</a>
+            <a href="#" class="nav-item" data-section="trending"><i class="fas fa-fire"></i> Trending</a>
+            <a href="#" class="nav-item" data-section="library"><i class="fas fa-bookmark"></i> Library</a>
+            <a href="#" class="nav-item nav-premium" data-section="premium"><i class="fas fa-crown"></i> Premium</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME SECTION -->
+        <section class="content-section active" id="section-home">
+            <div class="featured-banner">
+                <div class="featured-info">
+                    <span class="featured-badge"><i class="fas fa-star"></i> FEATURED</span>
+                    <h2>Masha and the Bear 2026</h2>
+                    <p>Koleksi lengkap episode terbaru dan terpopuler!</p>
+                    <div class="featured-btns">
+                        <button class="btn-primary" id="btnFeaturedPlay"><i class="fas fa-play"></i> Tonton Sekarang</button>
+                        <button class="btn-outline" id="btnFeaturedPremium"><i class="fas fa-crown"></i> Lihat Premium</button>
+                    </div>
+                </div>
+                <div class="featured-img">
+                    <img src="https://img.youtube.com/vi/7w-TR9p0sKo/hqdefault.jpg" alt="Featured">
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-header">
+                    <h2><i class="fas fa-fire"></i> Trending Sekarang</h2>
+                    <a href="#" class="see-all" data-goto="trending">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="video-grid scroll-row" id="homeTrending"></div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-header">
+                    <h2><i class="fas fa-crown"></i> Konten Premium <span class="badge-premium">PREMIUM</span></h2>
+                    <a href="#" class="see-all" data-goto="premium">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="video-grid scroll-row" id="homePremium"></div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-header">
+                    <h2><i class="fas fa-film"></i> Semua Video</h2>
+                </div>
+                <div class="video-grid" id="homeAll"></div>
+            </div>
+        </section>
+
+        <!-- VIDEOS SECTION -->
+        <section class="content-section" id="section-videos">
+            <div class="section-bar">
+                <h2>Semua Video</h2>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="free">Gratis</button>
+                    <button class="filter-btn" data-filter="premium">Premium</button>
+                </div>
+            </div>
+            <div class="video-grid" id="videosGrid"></div>
+        </section>
+
+        <!-- TRENDING SECTION -->
+        <section class="content-section" id="section-trending">
+            <div class="section-bar">
+                <h2><i class="fas fa-fire"></i> Trending</h2>
+            </div>
+            <div class="video-grid" id="trendingGrid"></div>
+        </section>
+
+        <!-- LIBRARY SECTION -->
+        <section class="content-section" id="section-library">
+            <div class="section-bar">
+                <h2><i class="fas fa-bookmark"></i> Library Saya</h2>
+            </div>
+            <div class="library-empty" id="libraryEmpty">
+                <i class="fas fa-bookmark"></i>
+                <h3>Belum ada video tersimpan</h3>
+                <p>Simpan video favoritmu agar mudah ditemukan kembali</p>
+                <button class="btn-primary" id="btnExplore"><i class="fas fa-compass"></i> Jelajahi Video</button>
+            </div>
+            <div class="video-grid" id="libraryGrid" style="display:none;"></div>
+        </section>
+
+        <!-- PREMIUM SECTION -->
+        <section class="content-section" id="section-premium">
+            <div class="premium-hero">
+                <i class="fas fa-crown"></i>
+                <h2>Cmahya Premium</h2>
+                <p>Tonton semua episode tanpa batas dengan kualitas terbaik</p>
+                <div class="plan-status" id="planStatus">
+                    <span>Paket Aktif:</span>
+                    <strong id="planDisplay">Basic (Gratis)</strong>
+                </div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-ban"></i>
+                    <h4>Tanpa Iklan</h4>
+                    <p>Streaming tanpa gangguan</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-tv"></i>
+                    <h4>Kualitas Tinggi</h4>
+                    <p>Sampai 4K Ultra HD</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-download"></i>
+                    <h4>Download Offline</h4>
+                    <p>Tonton tanpa internet</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Early Access</h4>
+                    <p>Episode baru lebih dulu</p>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-header">
+                    <h2><i class="fas fa-crown"></i> Konten Eksklusif</h2>
+                </div>
+                <div class="video-grid" id="premiumGrid"></div>
+            </div>
+
+            <div class="sub-section">
+                <div class="sub-header">
+                    <h2><i class="fas fa-tags"></i> Pilih Paket</h2>
+                </div>
+                <div class="premium-plans">
+                    <div class="plan-card">
+                        <div class="plan-name">Silver</div>
+                        <div class="plan-price">Rp 29.000<span>/bulan</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Semua video</li>
+                            <li><i class="fas fa-check"></i> Kualitas 720p</li>
+                            <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                            <li class="disabled"><i class="fas fa-times"></i> Download offline</li>
+                        </ul>
+                        <button class="plan-btn" data-plan="silver">Pilih Silver</button>
+                    </div>
+                    <div class="plan-card popular">
+                        <div class="plan-badge">Populer</div>
+                        <div class="plan-name">Gold</div>
+                        <div class="plan-price">Rp 49.000<span>/bulan</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Semua video</li>
+                            <li><i class="fas fa-check"></i> Kualitas 1080p</li>
+                            <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                            <li><i class="fas fa-check"></i> Download offline</li>
+                        </ul>
+                        <button class="plan-btn" data-plan="gold">Pilih Gold</button>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-badge best">Best Value</div>
+                        <div class="plan-name">Platinum</div>
+                        <div class="plan-price">Rp 99.000<span>/3 bulan</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Semua video</li>
+                            <li><i class="fas fa-check"></i> Kualitas 4K</li>
+                            <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                            <li><i class="fas fa-check"></i> Download offline</li>
+                            <li><i class="fas fa-check"></i> Early access episode baru</li>
+                        </ul>
+                        <button class="plan-btn" data-plan="platinum">Pilih Platinum</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAYER SECTION -->
+        <section class="player-section hidden" id="playerSection">
+            <div class="player-layout">
+                <div class="video-main-box">
+                    <div class="video-wrapper">
+                        <iframe id="mainVideo" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-meta">
+                        <h2 class="video-title-main" id="videoTitle">Judul Video</h2>
+                        <div class="video-actions">
+                            <button class="btn-save" id="btnSave"><i class="far fa-bookmark"></i> Simpan</button>
+                            <button class="btn-mini-fix" id="btnFix"><i class="fas fa-redo"></i> Fix Player</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="next-video-sidebar">
+                    <h3 class="sidebar-title">Next Videos</h3>
+                    <div id="nextList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+<style>
+		/* ================= RESET & BASE ================= */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Poppins', 'Segoe UI', sans-serif;
+		}
+
+		body {
+			background: linear-gradient(135deg, #1a0a15 0%, #2d1b2e 25%, #1a0a15 50%, #0f0510 75%, #1a0a15 100%);
+			color: #e0e0e0;
+			min-height: 100vh;
+			overflow-x: hidden;
+		}
+
+		/* ================= SCROLLBAR ================= */
+		::-webkit-scrollbar { width: 8px; }
+		::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+		::-webkit-scrollbar-thumb { background: #FF69B4; border-radius: 10px; }
+		::-webkit-scrollbar-thumb:hover { background: #ff85c2; }
+
+		/* ================= WELCOME OVERLAY ================= */
+		.welcome-overlay {
+			position: fixed;
+			top: 0; left: 0; width: 100%; height: 100%;
+			background: radial-gradient(circle, #1a1a1a, #000);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			z-index: 10000;
+			transition: opacity 1s ease, visibility 1s ease;
+		}
+
+		.welcome-overlay.fade-out {
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+		}
+
+		.welcome-text {
+			font-size: 3rem;
+			font-weight: 800;
+			background: linear-gradient(45deg, #FF1493, #FF69B4, #FFB6C1);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			opacity: 0;
+			transform: translateY(30px);
+			animation: slideUp 1s ease forwards;
+		}
+
+		.welcome-subtext {
+			margin-top: 8px;
+			font-size: 1.1rem;
+			color: #cfcfcf;
+			opacity: 0;
+			transform: translateY(30px);
+			animation: slideUp 1s ease forwards;
+		}
+
+		.welcome-subtext:nth-child(3) {
+			animation-delay: 0.3s;
+		}
+
+		.welcome-subtext:nth-child(2) {
+			animation-delay: 0.15s;
+		}
+
+		@keyframes slideUp {
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		/* ================= NAVBAR ================= */
+		header {
+			position: fixed;
+			top: 0; left: 0; width: 100%;
+			z-index: 9999;
+			transition: all 0.3s ease;
+			padding: 15px 0;
+		}
+
+		header.scrolled {
+			background: rgba(20, 20, 20, 0.85);
+			padding: 10px 0;
+			box-shadow: 0 8px 32px rgba(255, 105, 180, 0.2);
+			border-bottom: 1px solid rgba(255, 105, 180, 0.3);
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+		}
+
+		.nav-container {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 0.4rem;
+			padding: 10px 20px;
+			background: rgba(20, 20, 20, 0.6);
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+			border: 1px solid rgba(255, 105, 180, 0.3);
+			border-radius: 50px;
+			width: fit-content;
+			margin: 0 auto;
+			box-shadow: 0 8px 32px rgba(255, 105, 180, 0.15);
+		}
+
+		.nav-item {
+			color: rgba(255, 255, 255, 0.7);
+			text-decoration: none;
+			padding: 8px 16px;
+			border-radius: 30px;
+			transition: 0.3s;
+			font-size: 0.85rem;
+			font-weight: 500;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			white-space: nowrap;
+		}
+
+		.nav-item:hover {
+			color: #fff;
+			background: rgba(255, 105, 180, 0.15);
+		}
+
+		.nav-item.active {
+			color: #fff;
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+			transform: translateY(-1px);
+		}
+
+		.nav-item.nav-premium {
+			background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.15));
+			border: 1px solid rgba(255, 215, 0, 0.3);
+			color: #FFD700;
+		}
+
+		.nav-item.nav-premium:hover {
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+			box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+		}
+
+		.nav-item.nav-premium.active {
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+		}
+
+		/* ================= MAIN ================= */
+		main {
+			padding-top: 100px;
+			max-width: 1200px;
+			margin: 0 auto;
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+
+		/* ================= CONTENT SECTIONS ================= */
+		.content-section {
+			display: none;
+			animation: fadeIn 0.5s ease;
+		}
+
+		.content-section.active {
+			display: block;
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(10px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		/* ================= FEATURED BANNER ================= */
+		.featured-banner {
+			display: flex;
+			gap: 30px;
+			align-items: center;
+			background: linear-gradient(135deg, rgba(255, 20, 147, 0.15), rgba(255, 105, 180, 0.08));
+			border: 1px solid rgba(255, 105, 180, 0.3);
+			border-radius: 24px;
+			padding: 40px;
+			margin-bottom: 40px;
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+			overflow: hidden;
+			position: relative;
+		}
+
+		.featured-banner::before {
+			content: '';
+			position: absolute;
+			top: -50%; right: -20%;
+			width: 400px; height: 400px;
+			background: radial-gradient(circle, rgba(255, 105, 180, 0.15), transparent);
+			border-radius: 50%;
+			pointer-events: none;
+		}
+
+		.featured-info {
+			flex: 1;
+			z-index: 1;
+		}
+
+		.featured-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			padding: 4px 14px;
+			border-radius: 20px;
+			font-size: 0.75rem;
+			font-weight: 700;
+			margin-bottom: 12px;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.featured-info h2 {
+			font-size: 2rem;
+			font-weight: 800;
+			color: #fff;
+			margin-bottom: 10px;
+		}
+
+		.featured-info p {
+			color: rgba(255, 255, 255, 0.7);
+			font-size: 1rem;
+			margin-bottom: 20px;
+		}
+
+		.featured-btns {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.btn-primary {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			border: none;
+			padding: 12px 28px;
+			border-radius: 30px;
+			font-size: 0.95rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: 0.3s;
+			box-shadow: 0 4px 20px rgba(255, 105, 180, 0.3);
+		}
+
+		.btn-primary:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 30px rgba(255, 105, 180, 0.5);
+		}
+
+		.btn-outline {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: transparent;
+			color: #FFD700;
+			border: 1px solid rgba(255, 215, 0, 0.4);
+			padding: 12px 28px;
+			border-radius: 30px;
+			font-size: 0.95rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+
+		.btn-outline:hover {
+			background: rgba(255, 215, 0, 0.1);
+			border-color: #FFD700;
+			transform: translateY(-2px);
+		}
+
+		.featured-img {
+			flex-shrink: 0;
+			width: 280px;
+			border-radius: 16px;
+			overflow: hidden;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+			border: 2px solid rgba(255, 105, 180, 0.3);
+			z-index: 1;
+		}
+
+		.featured-img img {
+			width: 100%;
+			display: block;
+		}
+
+		/* ================= SUB SECTION ================= */
+		.sub-section {
+			margin-bottom: 40px;
+		}
+
+		.sub-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 20px;
+		}
+
+		.sub-header h2 {
+			font-size: 1.3rem;
+			font-weight: 700;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.sub-header h2 i {
+			color: #FF69B4;
+		}
+
+		.badge-premium {
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+			padding: 2px 10px;
+			border-radius: 12px;
+			font-size: 0.65rem;
+			font-weight: 800;
+			letter-spacing: 1px;
+		}
+
+		.see-all {
+			color: #FF69B4;
+			text-decoration: none;
+			font-size: 0.85rem;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			transition: 0.3s;
+		}
+
+		.see-all:hover {
+			color: #FF1493;
+			gap: 8px;
+		}
+
+		/* ================= SECTION BAR ================= */
+		.section-bar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 25px;
+			flex-wrap: wrap;
+			gap: 15px;
+		}
+
+		.section-bar h2 {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.section-bar h2 i {
+			color: #FF69B4;
+		}
+
+		.filter-group {
+			display: flex;
+			gap: 8px;
+		}
+
+		.filter-btn {
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.6);
+			padding: 8px 20px;
+			border-radius: 20px;
+			font-size: 0.85rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: 0.3s;
+			font-family: inherit;
+		}
+
+		.filter-btn:hover {
+			border-color: rgba(255, 105, 180, 0.3);
+			color: #fff;
+		}
+
+		.filter-btn.active {
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			border-color: transparent;
+			color: #fff;
+			box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+		}
+
+		/* ================= VIDEO GRID ================= */
+		.video-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+			gap: 20px;
+			padding-bottom: 50px;
+		}
+
+		.video-grid.scroll-row {
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			overflow-x: auto;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(260px, 1fr);
+			padding-bottom: 15px;
+			scroll-snap-type: x mandatory;
+			-ms-overflow-style: none;
+			scrollbar-width: none;
+		}
+
+		.video-grid.scroll-row::-webkit-scrollbar {
+			display: none;
+		}
+
+		/* ================= VIDEO CARD ================= */
+		.video-card {
+			background: rgba(15, 5, 15, 0.6);
+			border-radius: 20px;
+			overflow: hidden;
+			cursor: pointer;
+			transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+			border: 1px solid rgba(255, 105, 180, 0.2);
+			box-shadow: 0 8px 32px rgba(255, 105, 180, 0.1);
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			position: relative;
+			scroll-snap-align: start;
+		}
+
+		.video-card:hover {
+			transform: translateY(-8px) scale(1.02);
+			border-color: rgba(255, 105, 180, 0.5);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 30px rgba(255, 105, 180, 0.2);
+		}
+
+		.card-thumb {
+			position: relative;
+			overflow: hidden;
+		}
+
+		.video-card img {
+			width: 100%;
+			aspect-ratio: 16/9;
+			object-fit: cover;
+			display: block;
+			transition: 0.5s;
+		}
+
+		.video-card:hover img {
+			filter: brightness(1.1) saturate(1.2);
+			transform: scale(1.05);
+		}
+
+		.card-badge {
+			position: absolute;
+			top: 10px; left: 10px;
+			padding: 3px 10px;
+			border-radius: 8px;
+			font-size: 0.65rem;
+			font-weight: 800;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+			z-index: 2;
+		}
+
+		.card-badge.premium-badge {
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+			box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+		}
+
+		.card-badge.trending-badge {
+			background: linear-gradient(135deg, #FF4444, #FF1493);
+			color: #fff;
+			box-shadow: 0 2px 10px rgba(255, 20, 147, 0.4);
+		}
+
+		.card-play-overlay {
+			position: absolute;
+			top: 0; left: 0; width: 100%; height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: rgba(0, 0, 0, 0.3);
+			opacity: 0;
+			transition: 0.3s;
+		}
+
+		.video-card:hover .card-play-overlay {
+			opacity: 1;
+		}
+
+		.card-play-overlay i {
+			font-size: 2.5rem;
+			color: #fff;
+			filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5));
+		}
+
+		.card-info {
+			padding: 14px;
+			background: rgba(10, 5, 10, 0.8);
+		}
+
+		.card-info h4 {
+			font-size: 0.9rem;
+			color: #fff;
+			font-weight: 600;
+			line-height: 1.4;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		/* ================= PLAYER SECTION ================= */
+		.player-section {
+			margin-bottom: 30px;
+			animation: fadeIn 0.5s;
+		}
+
+		.hidden { display: none; }
+
+		.player-layout {
+			display: grid;
+			grid-template-columns: 1fr 350px;
+			gap: 25px;
+			align-items: start;
+		}
+
+		.video-main-box {
+			background: rgba(20, 20, 20, 0.75);
+			border-radius: 24px;
+			padding: 20px;
+			border: 1px solid rgba(255, 105, 180, 0.3);
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 105, 180, 0.1);
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+		}
+
+		.video-wrapper {
+			position: relative;
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			border-radius: 16px;
+			overflow: hidden;
+			background: #000;
+			border: 1px solid rgba(255, 105, 180, 0.2);
+		}
+
+		.video-wrapper iframe {
+			position: absolute;
+			top: 0; left: 0;
+			width: 100%; height: 100%;
+			border: none;
+		}
+
+		.video-meta {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 16px;
+			gap: 15px;
+			flex-wrap: wrap;
+		}
+
+		.video-title-main {
+			font-size: 1.2rem;
+			color: #fff;
+			font-weight: 700;
+			flex: 1;
+			min-width: 200px;
+		}
+
+		.video-actions {
+			display: flex;
+			gap: 10px;
+			flex-shrink: 0;
+		}
+
+		.btn-save {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.15);
+			color: #fff;
+			padding: 8px 18px;
+			border-radius: 12px;
+			cursor: pointer;
+			transition: 0.3s;
+			font-size: 0.85rem;
+			font-weight: 500;
+			font-family: inherit;
+		}
+
+		.btn-save:hover {
+			border-color: #FF69B4;
+			color: #FF69B4;
+		}
+
+		.btn-save.saved {
+			background: rgba(255, 105, 180, 0.15);
+			border-color: #FF69B4;
+			color: #FF69B4;
+		}
+
+		.btn-save.saved i {
+			font-weight: 900;
+		}
+
+		.btn-mini-fix {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			background: rgba(255, 105, 180, 0.1);
+			border: 1px solid rgba(255, 105, 180, 0.3);
+			color: #FF69B4;
+			padding: 8px 18px;
+			border-radius: 12px;
+			cursor: pointer;
+			transition: 0.3s;
+			font-size: 0.85rem;
+			font-weight: 600;
+			font-family: inherit;
+		}
+
+		.btn-mini-fix:hover {
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			transform: translateY(-2px);
+			box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+		}
+
+		/* ================= SIDEBAR ================= */
+		.next-video-sidebar {
+			background: rgba(20, 20, 20, 0.75);
+			border-radius: 24px;
+			padding: 20px;
+			border: 1px solid rgba(255, 105, 180, 0.3);
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 105, 180, 0.1);
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+			height: fit-content;
+			max-height: 520px;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.sidebar-title {
+			font-size: 1.1rem;
+			font-weight: 700;
+			margin-bottom: 15px;
+			color: #FF69B4;
+			flex-shrink: 0;
+		}
+
+		#nextList {
+			max-height: 450px;
+			overflow-y: auto;
+			overflow-x: hidden;
+			padding-right: 8px;
+			scrollbar-width: thin;
+			scrollbar-color: #FF69B4 rgba(255, 255, 255, 0.05);
+		}
+
+		#nextList::-webkit-scrollbar { width: 5px; }
+		#nextList::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 3px; }
+		#nextList::-webkit-scrollbar-thumb { background: #FF69B4; border-radius: 3px; }
+
+		.next-item {
+			display: flex;
+			gap: 10px;
+			margin-bottom: 10px;
+			cursor: pointer;
+			padding: 8px;
+			border-radius: 12px;
+			transition: all 0.3s ease;
+			background: rgba(255, 255, 255, 0.03);
+			border: 1px solid transparent;
+			pointer-events: auto;
+			user-select: none;
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		.next-item:last-child { margin-bottom: 0; }
+
+		.next-item:hover {
+			background: rgba(255, 105, 180, 0.12);
+			border-color: rgba(255, 105, 180, 0.25);
+			transform: translateX(4px);
+		}
+
+		.next-item * { pointer-events: none; }
+
+		.next-item img {
+			width: 110px; height: 62px;
+			border-radius: 8px;
+			object-fit: cover;
+			flex-shrink: 0;
+			border: 1px solid rgba(255, 105, 180, 0.15);
+		}
+
+		.next-item h5 {
+			font-size: 0.8rem;
+			color: #fff;
+			line-height: 1.35;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			font-weight: 500;
+		}
+
+		.next-item .next-badge {
+			display: inline-block;
+			margin-top: 4px;
+			padding: 1px 6px;
+			border-radius: 4px;
+			font-size: 0.55rem;
+			font-weight: 800;
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+		}
+
+		/* ================= LIBRARY EMPTY ================= */
+		.library-empty {
+			text-align: center;
+			padding: 80px 20px;
+			color: rgba(255, 255, 255, 0.4);
+		}
+
+		.library-empty i {
+			font-size: 4rem;
+			margin-bottom: 20px;
+			color: rgba(255, 105, 180, 0.2);
+		}
+
+		.library-empty h3 {
+			font-size: 1.3rem;
+			color: rgba(255, 255, 255, 0.5);
+			margin-bottom: 8px;
+		}
+
+		.library-empty p {
+			margin-bottom: 25px;
+			font-size: 0.9rem;
+		}
+
+		/* ================= PREMIUM HERO ================= */
+		.premium-hero {
+			text-align: center;
+			padding: 60px 20px;
+			background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 165, 0, 0.05));
+			border: 1px solid rgba(255, 215, 0, 0.2);
+			border-radius: 24px;
+			margin-bottom: 40px;
+			backdrop-filter: blur(20px);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.premium-hero::before {
+			content: '';
+			position: absolute;
+			top: -100px; left: 50%;
+			transform: translateX(-50%);
+			width: 500px; height: 500px;
+			background: radial-gradient(circle, rgba(255, 215, 0, 0.08), transparent);
+			border-radius: 50%;
+			pointer-events: none;
+		}
+
+		.premium-hero i {
+			font-size: 3.5rem;
+			color: #FFD700;
+			margin-bottom: 15px;
+			filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+		}
+
+		.premium-hero h2 {
+			font-size: 2.2rem;
+			font-weight: 800;
+			color: #fff;
+			margin-bottom: 10px;
+		}
+
+		.premium-hero p {
+			color: rgba(255, 255, 255, 0.6);
+			font-size: 1rem;
+			margin-bottom: 20px;
+		}
+
+		.plan-status {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			padding: 8px 20px;
+			border-radius: 20px;
+			font-size: 0.9rem;
+			color: rgba(255, 255, 255, 0.6);
+		}
+
+		.plan-status strong {
+			color: #FFD700;
+		}
+
+		.plan-status.is-premium {
+			border-color: rgba(255, 215, 0, 0.3);
+			background: rgba(255, 215, 0, 0.08);
+		}
+
+		/* ================= BENEFITS ================= */
+		.benefits-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 20px;
+			margin-bottom: 40px;
+		}
+
+		.benefit-card {
+			background: rgba(20, 20, 20, 0.6);
+			border: 1px solid rgba(255, 215, 0, 0.15);
+			border-radius: 20px;
+			padding: 25px;
+			text-align: center;
+			backdrop-filter: blur(10px);
+			transition: 0.3s;
+		}
+
+		.benefit-card:hover {
+			border-color: rgba(255, 215, 0, 0.35);
+			transform: translateY(-5px);
+			box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+		}
+
+		.benefit-card i {
+			font-size: 2rem;
+			color: #FFD700;
+			margin-bottom: 12px;
+		}
+
+		.benefit-card h4 {
+			font-size: 1rem;
+			color: #fff;
+			margin-bottom: 6px;
+			font-weight: 700;
+		}
+
+		.benefit-card p {
+			font-size: 0.8rem;
+			color: rgba(255, 255, 255, 0.5);
+		}
+
+		/* ================= PREMIUM PLANS ================= */
+		.premium-plans {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+			gap: 20px;
+		}
+
+		.plan-card {
+			background: rgba(20, 20, 20, 0.75);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 20px;
+			padding: 30px 25px;
+			text-align: center;
+			backdrop-filter: blur(20px);
+			transition: 0.3s;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.plan-card:hover {
+			transform: translateY(-5px);
+			border-color: rgba(255, 105, 180, 0.3);
+			box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+		}
+
+		.plan-card.popular {
+			border-color: rgba(255, 105, 180, 0.5);
+			box-shadow: 0 0 30px rgba(255, 105, 180, 0.15);
+		}
+
+		.plan-badge {
+			position: absolute;
+			top: 15px; right: -30px;
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			padding: 4px 40px;
+			font-size: 0.65rem;
+			font-weight: 800;
+			transform: rotate(45deg);
+			letter-spacing: 0.5px;
+		}
+
+		.plan-badge.best {
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+		}
+
+		.plan-name {
+			font-size: 1.2rem;
+			font-weight: 700;
+			color: #fff;
+			margin-bottom: 8px;
+			margin-top: 5px;
+		}
+
+		.plan-price {
+			font-size: 2rem;
+			font-weight: 800;
+			color: #FF69B4;
+			margin-bottom: 20px;
+		}
+
+		.plan-price span {
+			font-size: 0.85rem;
+			font-weight: 400;
+			color: rgba(255, 255, 255, 0.4);
+		}
+
+		.plan-features {
+			list-style: none;
+			text-align: left;
+			margin-bottom: 25px;
+		}
+
+		.plan-features li {
+			padding: 6px 0;
+			font-size: 0.85rem;
+			color: rgba(255, 255, 255, 0.7);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.plan-features li i {
+			font-size: 0.75rem;
+			width: 16px;
+			text-align: center;
+		}
+
+		.plan-features li .fa-check { color: #FF69B4; }
+		.plan-features li .fa-times { color: rgba(255, 255, 255, 0.2); }
+		.plan-features li.disabled { color: rgba(255, 255, 255, 0.3); }
+
+		.plan-btn {
+			width: 100%;
+			padding: 12px;
+			border: 1px solid rgba(255, 105, 180, 0.4);
+			background: transparent;
+			color: #FF69B4;
+			border-radius: 12px;
+			font-size: 0.9rem;
+			font-weight: 700;
+			cursor: pointer;
+			transition: 0.3s;
+			font-family: inherit;
+		}
+
+		.plan-btn:hover {
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			border-color: transparent;
+			box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+		}
+
+		.plan-card.popular .plan-btn {
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			border-color: transparent;
+		}
+
+		.plan-card.popular .plan-btn:hover {
+			box-shadow: 0 6px 25px rgba(255, 105, 180, 0.5);
+			transform: translateY(-2px);
+		}
+
+		/* ================= MODAL ================= */
+		.modal-overlay {
+			position: fixed;
+			top: 0; left: 0; width: 100%; height: 100%;
+			background: rgba(0, 0, 0, 0.8);
+			backdrop-filter: blur(10px);
+			z-index: 20000;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			opacity: 0;
+			visibility: hidden;
+			transition: all 0.3s ease;
+		}
+
+		.modal-overlay.show {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.modal-content {
+			background: linear-gradient(135deg, #1a0a15, #2d1b2e);
+			border: 1px solid rgba(255, 105, 180, 0.3);
+			border-radius: 24px;
+			padding: 40px 30px;
+			max-width: 850px;
+			width: 100%;
+			max-height: 90vh;
+			overflow-y: auto;
+			position: relative;
+			transform: scale(0.9) translateY(20px);
+			transition: 0.3s ease;
+		}
+
+		.modal-overlay.show .modal-content {
+			transform: scale(1) translateY(0);
+		}
+
+		.modal-small {
+			max-width: 420px;
+		}
+
+		.modal-close {
+			position: absolute;
+			top: 15px; right: 15px;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.6);
+			width: 36px; height: 36px;
+			border-radius: 50%;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: 0.3s;
+			font-size: 0.9rem;
+		}
+
+		.modal-close:hover {
+			background: rgba(255, 105, 180, 0.2);
+			color: #FF69B4;
+			border-color: rgba(255, 105, 180, 0.3);
+		}
+
+		.modal-header {
+			text-align: center;
+			margin-bottom: 30px;
+		}
+
+		.modal-header i {
+			font-size: 3rem;
+			color: #FFD700;
+			margin-bottom: 12px;
+			filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+		}
+
+		.modal-header h2 {
+			font-size: 1.8rem;
+			font-weight: 800;
+			color: #fff;
+			margin-bottom: 8px;
+		}
+
+		.modal-header p {
+			color: rgba(255, 255, 255, 0.5);
+			font-size: 0.95rem;
+		}
+
+		/* Blocked Modal */
+		.blocked-content {
+			text-align: center;
+			padding: 10px 0;
+		}
+
+		.blocked-content i {
+			font-size: 3.5rem;
+			color: rgba(255, 255, 255, 0.2);
+			margin-bottom: 15px;
+		}
+
+		.blocked-content h2 {
+			font-size: 1.5rem;
+			color: #fff;
+			margin-bottom: 10px;
+		}
+
+		.blocked-content p {
+			color: rgba(255, 255, 255, 0.5);
+			font-size: 0.9rem;
+			margin-bottom: 25px;
+		}
+
+		.blocked-actions {
+			display: flex;
+			gap: 10px;
+			justify-content: center;
+		}
+
+		.btn-upgrade {
+			background: linear-gradient(135deg, #FFD700, #FFA500) !important;
+			color: #000 !important;
+			border-color: transparent !important;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.btn-cancel {
+			background: rgba(255, 255, 255, 0.05) !important;
+			color: rgba(255, 255, 255, 0.5) !important;
+			border-color: rgba(255, 255, 255, 0.1) !important;
+		}
+
+		.btn-cancel:hover {
+			color: #fff !important;
+			border-color: rgba(255, 255, 255, 0.2) !important;
+		}
+
+		/* ================= TOAST ================= */
+		.toast {
+			position: fixed;
+			bottom: 30px;
+			left: 50%;
+			transform: translateX(-50%) translateY(100px);
+			background: linear-gradient(135deg, #FF69B4, #FF1493);
+			color: #fff;
+			padding: 14px 28px;
+			border-radius: 50px;
+			font-size: 0.9rem;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			z-index: 30000;
+			box-shadow: 0 8px 30px rgba(255, 105, 180, 0.4);
+			transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+			pointer-events: none;
+		}
+
+		.toast.show {
+			transform: translateX(-50%) translateY(0);
+		}
+
+		.toast.toast-gold {
+			background: linear-gradient(135deg, #FFD700, #FFA500);
+			color: #000;
+			box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+		}
+
+		/* ================= RESPONSIVE ================= */
+		@media (max-width: 900px) {
+			.player-layout { grid-template-columns: 1fr; }
+			.next-video-sidebar { max-height: 400px; margin-top: 20px; }
+			#nextList { max-height: 330px; }
+
+			.nav-container { padding: 8px 12px; gap: 0.2rem; }
+			.nav-item { padding: 6px 10px; font-size: 0.75rem; gap: 4px; }
+			.nav-item i { font-size: 0.7rem; }
+
+			.featured-banner { flex-direction: column; padding: 25px; }
+			.featured-img { width: 100%; max-width: 350px; margin: 0 auto; }
+			.featured-info h2 { font-size: 1.5rem; }
+
+			.premium-plans { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+			.benefits-grid { grid-template-columns: repeat(2, 1fr); }
+		}
+
+		@media (max-width: 600px) {
+			main { padding-top: 85px; padding-left: 12px; padding-right: 12px; }
+
+			.next-video-sidebar { max-height: 350px; }
+			#nextList { max-height: 280px; }
+			.next-item img { width: 90px; height: 50px; }
+			.video-title-main { font-size: 1rem; }
+
+			.nav-container { gap: 0; padding: 6px 10px; border-radius: 20px; }
+			.nav-item { padding: 6px 8px; font-size: 0; gap: 0; border-radius: 12px; }
+			.nav-item i { font-size: 1rem; }
+
+			.featured-info h2 { font-size: 1.2rem; }
+			.featured-btns { flex-direction: column; }
+			.btn-primary, .btn-outline { width: 100%; justify-content: center; }
+
+			.section-bar { flex-direction: column; align-items: flex-start; }
+			.filter-group { width: 100%; overflow-x: auto; }
+
+			.video-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+			.card-info h4 { font-size: 0.8rem; }
+
+			.modal-content { padding: 25px 18px; }
+
+			.benefits-grid { grid-template-columns: 1fr; }
+
+			.video-actions { width: 100%; }
+			.btn-save, .btn-mini-fix { flex: 1; justify-content: center; font-size: 0.78rem; padding: 8px 12px; }
+		}
+		</style>
+		
+		<script>
+		
+    // ================= DATA VIDEO =================
+const videos = [
+    { id: "7w-TR9p0sKo", title: "Masha and the Bear 2026 🍰🍗 Something Yummy and more popular episodes 🐝 🍯 Best episodes collection 🎬", premium: false, trending: true },
+    { id: "OpBo4trl-pU", title: "Masha and the Bear 2026 🌈🗻 Why Should We Protect Planet Earth? 🥾🌍 Best episodes collection 🎬", premium: false, trending: true },
+    { id: "Q6lnNIfIYSg", title: "Masha and the Bear 2026 🎬 NEW EPISODE! 🥳 April Fool's Day 🤪👋 Best cartoon collection", premium: true, trending: true },
+    { id: "egd7kpfY7z0", title: "Masha and the Bear 2026 🐰🌼 Sunday TV 🐣🌸 Happy Easter! 🐑🥰 Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "c-eGXcu-9aI", title: "🤬🐯 Did You Miss Me? 🏡🐰 Welcome Out of Here & Hokus-Pokus 🎩 Best Episodes 🎬 Masha and the Bear 2026", premium: false, trending: true },
+    { id: "dGoA6fwOLTg", title: "Masha and the Bear 2026 🎬 SPECIAL EPISODE 🎡🤹‍♀️ Masha and the Bear: Wonder Park🎢🎠 Best cartoons", premium: true, trending: true },
+    { id: "taAU0ZJ4IBY", title: "Masha and the Bear 🎉 NEW EPISODE 2026 🥳 April Fool's Day 🤪👋 (Episode 143)", premium: true, trending: true },
+    { id: "88HS1vpQnVM", title: "Masha and the Bear 2026 🤣❓ Why Do We Laugh? 🥳 April Fool's Day 🤪👋 Coming on March 27!", premium: true, trending: false },
+    { id: "s-VWtHpRJxQ", title: "🤒🎈 Best Medicine 🆎 Get well soon! 👩‍⚕️🍒 Mega Battle 🏆🆎💪 Best collection 🎬 Masha and the Bear", premium: false, trending: true },
+    { id: "VS8BHQAmNeI", title: "Masha and the Bear 2026 🤔 Guess the Food❓Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "7rlAStHRsJ0", title: "Masha and the Bear 2026 🛏️🧖‍♀️ Why Should We Take a Bath? 🧴👩‍🦱 Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "9NvGH6xrHRw", title: "Masha and the Bear 2026 🎬 NEW EPISODE! 🌼 Blown Away 🌪️💨 Best cartoon collection", premium: true, trending: true },
+    { id: "FmZBTBAQXEA", title: "Masha and the Bear 2026 🏠🌻 Sunday TV 🥳🎁 Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "kKuJaR6MIGE", title: "Masha and the Bear 2026 🐺🚕 Best episodes cartoon collection 🎬 Watch Right Now! 📺🏖️", premium: false, trending: false },
+    { id: "1LSqPOonySY", title: "Masha and the Bear 2026 🐻👋 The Finger Family 🙏👧 Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "H1frvZXKbso", title: "🤝🌸 Let's Share! 🧑‍🌾🍒 Jam Day & Bon Appétit 👩‍🍳🥒 Best episodes collection 🎬 Masha and the Bear 2026", premium: false, trending: false },
+    { id: "Io5oEGcMTCc", title: "Masha and the Bear 2026 🐻🤝 Is PANDA a real BEAR? 🐼😤 Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "jGaaHVuUcaU", title: "Masha and the Bear 🎉 NEW EPISODE 2026 🌼 Blown Away 🌪️💨 (Episode 116)", premium: true, trending: true },
+    { id: "hAER3XEznEk", title: "Masha and the Bear 2026 🌸👩‍🦱👋 Spring Wears Pink! 🌼 Blown Away 🌪️💨 Coming on March 6!", premium: true, trending: false },
+    { id: "YkE64C4LvMM", title: "Masha and the Bear 2026 🧣🐻 Why Should We Put On the Warm Clothes? 🧤🤏 Best episodes collection 🎬", premium: false, trending: false },
+    { id: "OHqQwRjK8kw", title: "Masha and the Bear 2026 🎬 NEW SPECIAL EPISODE 🎡🤹‍♀️ Masha and the Bear: Wonder Park🎢🎠 Best cartoons", premium: true, trending: true },
+    { id: "rKO-CEBUhPQ", title: "👍 Like or Dislike? 👎 Do You Like Spring? 🌿☀️ Best episodes cartoon collection 🎬 Masha and the Bear", premium: false, trending: false },
+    { id: "KCkc9siATIA", title: "Masha and the Bear 2026 🤔 Guess the Food❓Best episodes cartoon collection 🎬", premium: false, trending: false },
+    { id: "zHRGit5jPp4", title: "🎬💥 SPECIAL EPISODE 🎡🤹‍♀️ Masha and the Bear: Wonder Park 🎢🎠 Watch On Our Channel Right Now! 📺🏖️", premium: true, trending: true }
+];
+
+// ================= STATE =================
+let currentVideoIndex = -1;
+let currentSection = "home";
+let currentFilter = "all";
+
+// Load user data dari localStorage
+function getUserData() {
+    const defaults = { plan: "basic", saved: [] };
+    try {
+        const stored = localStorage.getItem("cmahya_user");
+        return stored ? { ...defaults, ...JSON.parse(stored) } : defaults;
+    } catch {
+        return defaults;
+    }
+}
+
+function saveUserData(data) {
+    localStorage.setItem("cmahya_user", JSON.stringify(data));
+}
+
+let userData = getUserData();
+
+// ================= ELEMENTS =================
+const welcomeOverlay = document.getElementById("welcomeOverlay");
+const header = document.querySelector("header");
+const playerSection = document.getElementById("playerSection");
+const mainVideo = document.getElementById("mainVideo");
+const videoTitle = document.getElementById("videoTitle");
+const nextList = document.getElementById("nextList");
+const premiumModal = document.getElementById("premiumModal");
+const blockedModal = document.getElementById("blockedModal");
+const toast = document.getElementById("toast");
+const toastMsg = document.getElementById("toastMsg");
+
+// ================= INIT =================
+window.addEventListener("DOMContentLoaded", () => {
+    // Welcome overlay
+    setTimeout(() => {
+        if (welcomeOverlay) welcomeOverlay.classList.add("fade-out");
+    }, 2500);
+
+    // Render semua section
+    renderHomeSection();
+    renderVideosSection();
+    renderTrendingSection();
+    renderLibrarySection();
+    renderPremiumSection();
+    updatePlanDisplay();
+    bindEvents();
+});
+
+// ================= SCROLL NAVBAR =================
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+
+// ================= BIND EVENTS =================
+function bindEvents() {
+    // Navbar navigation
+    document.querySelectorAll(".nav-item[data-section]").forEach(item => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            const section = item.dataset.section;
+            navigateTo(section);
+        });
+    });
+
+    // "See all" links
+    document.querySelectorAll("[data-goto]").forEach(link => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            navigateTo(link.dataset.goto);
+        });
+    });
+
+    // Filter buttons
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.filter;
+            renderVideosSection();
+        });
+    });
+
+    // Plan buttons (semua yang ada data-plan)
+    document.querySelectorAll(".plan-btn[data-plan]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            subscribePlan(btn.dataset.plan);
+        });
+    });
+
+    // Modal close
+    document.getElementById("modalClose").addEventListener("click", closePremiumModal);
+    premiumModal.addEventListener("click", (e) => {
+        if (e.target === premiumModal) closePremiumModal();
+    });
+
+    // Blocked modal
+    document.getElementById("btnCloseBlocked").addEventListener("click", closeBlockedModal);
+    document.getElementById("btnUpgradeFromBlocked").addEventListener("click", () => {
+        closeBlockedModal();
+        openPremiumModal();
+    });
+    blockedModal.addEventListener("click", (e) => {
+        if (e.target === blockedModal) closeBlockedModal();
+    });
+
+    // Featured buttons
+    document.getElementById("btnFeaturedPlay").addEventListener("click", () => playVideo(0));
+    document.getElementById("btnFeaturedPremium").addEventListener("click", () => navigateTo("premium"));
+
+    // Player buttons
+    document.getElementById("btnSave").addEventListener("click", toggleSave);
+    document.getElementById("btnFix").addEventListener("click", retryVideo);
+
+    // Explore button di library empty
+    document.getElementById("btnExplore").addEventListener("click", () => navigateTo("videos"));
+}
+
+// ================= NAVIGATION =================
+function navigateTo(section) {
+    currentSection = section;
+
+    // Update navbar active state
+    document.querySelectorAll(".nav-item[data-section]").forEach(item => {
+        item.classList.toggle("active", item.dataset.section === section);
+    });
+
+    // Hide player saat pindah section (kecuali dari player sendiri)
+    if (section !== "player") {
+        // Player tetap tampil di section manapun, tapi scroll ke atas content
+    }
+
+    // Switch section
+    document.querySelectorAll(".content-section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    const target = document.getElementById("section-" + section);
+    if (target) {
+        target.classList.add("active");
+    }
+
+    // Scroll ke atas
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Re-render library kalau buka library
+    if (section === "library") {
+        renderLibrarySection();
+    }
+}
+
+// ================= RENDER CARD =================
+function createCard(v, index) {
+    const card = document.createElement("div");
+    card.className = "video-card";
+    card.setAttribute("data-index", index);
+
+    let badges = "";
+    if (v.premium) badges += '<span class="card-badge premium-badge"><i class="fas fa-crown"></i> Premium</span>';
+    if (v.trending) badges += '<span class="card-badge trending-badge"><i class="fas fa-fire"></i> Trending</span>';
+
+    card.innerHTML = `
+        <div class="card-thumb">
+            <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}" loading="lazy">
+            ${badges}
+            <div class="card-play-overlay"><i class="fas fa-play-circle"></i></div>
+        </div>
+        <div class="card-info"><h4>${v.title}</h4></div>
+    `;
+
+    card.addEventListener("click", () => handleCardClick(index));
+    return card;
+}
+
+function handleCardClick(index) {
+    const v = videos[index];
+    if (v.premium && userData.plan === "basic") {
+        showBlockedModal();
+        return;
+    }
+    playVideo(index);
+}
+
+// ================= RENDER SECTIONS =================
+function renderHomeSection() {
+    // Trending preview (max 6)
+    const trendingContainer = document.getElementById("homeTrending");
+    trendingContainer.innerHTML = "";
+    videos.filter(v => v.trending).slice(0, 6).forEach((v) => {
+        const idx = videos.indexOf(v);
+        trendingContainer.appendChild(createCard(v, idx));
+    });
+
+    // Premium preview (max 6)
+    const premiumContainer = document.getElementById("homePremium");
+    premiumContainer.innerHTML = "";
+    videos.filter(v => v.premium).slice(0, 6).forEach((v) => {
+        const idx = videos.indexOf(v);
+        premiumContainer.appendChild(createCard(v, idx));
+    });
+
+    // All videos
+    const allContainer = document.getElementById("homeAll");
+    allContainer.innerHTML = "";
+    videos.forEach((v, i) => {
+        allContainer.appendChild(createCard(v, i));
+    });
+}
+
+function renderVideosSection() {
+    const grid = document.getElementById("videosGrid");
+    grid.innerHTML = "";
+
+    let filtered = videos;
+    if (currentFilter === "free") filtered = videos.filter(v => !v.premium);
+    if (currentFilter === "premium") filtered = videos.filter(v => v.premium);
+
+    filtered.forEach((v, i) => {
+        const idx = videos.indexOf(v);
+        grid.appendChild(createCard(v, idx));
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.3);grid-column:1/-1;padding:60px 0;">Tidak ada video ditemukan</p>';
+    }
+}
+
+function renderTrendingSection() {
+    const grid = document.getElementById("trendingGrid");
+    grid.innerHTML = "";
+    videos.filter(v => v.trending).forEach((v) => {
+        const idx = videos.indexOf(v);
+        grid.appendChild(createCard(v, idx));
+    });
+}
+
+function renderLibrarySection() {
+    const grid = document.getElementById("libraryGrid");
+    const empty = document.getElementById("libraryEmpty");
+    grid.innerHTML = "";
+
+    if (userData.saved.length === 0) {
+        empty.style.display = "block";
+        grid.style.display = "none";
+        return;
+    }
+
+    empty.style.display = "none";
+    grid.style.display = "grid";
+
+    userData.saved.forEach(idx => {
+        if (idx >= 0 && idx < videos.length) {
+            grid.appendChild(createCard(videos[idx], idx));
+        }
+    });
+}
+
+function renderPremiumSection() {
+    const grid = document.getElementById("premiumGrid");
+    grid.innerHTML = "";
+    videos.filter(v => v.premium).forEach((v) => {
+        const idx = videos.indexOf(v);
+        grid.appendChild(createCard(v, idx));
+    });
+}
+
+// ================= PLAY VIDEO =================
+function playVideo(index) {
+    if (index < 0 || index >= videos.length) return;
+
+    const v = videos[index];
+    if (v.premium && userData.plan === "basic") {
+        showBlockedModal();
+        return;
+    }
+
+    currentVideoIndex = index;
+
+    // Tampilkan player
+    playerSection.classList.remove("hidden");
+
+    // Scroll ke player
+    setTimeout(() => {
+        playerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+
+    // Set title
+    videoTitle.innerText = v.title;
+
+    // Load video
+    mainVideo.src = "";
+    setTimeout(() => {
+        mainVideo.src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1`;
+    }, 50);
+
+    // Update save button state
+    updateSaveButton();
+
+    // Load next videos
+    loadNext(index);
+}
+
+function retryVideo() {
+    if (currentVideoIndex === -1) return;
+    const v = videos[currentVideoIndex];
+    mainVideo.src = "";
+    setTimeout(() => {
+        mainVideo.src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1`;
+    }, 50);
+}
+
+// ================= NEXT VIDEO SIDEBAR =================
+function loadNext(current) {
+    nextList.innerHTML = "";
+
+    videos.forEach((v, i) => {
+        if (i === current) return;
+
+        const item = document.createElement("div");
+        item.className = "next-item";
+
+        let badgeHtml = "";
+        if (v.premium) badgeHtml = '<span class="next-badge"><i class="fas fa-crown"></i> PREMIUM</span>';
+
+        item.innerHTML = `
+            <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}" loading="lazy">
+            <div>
+                <h5>${v.title}</h5>
+                ${badgeHtml}
+            </div>
+        `;
+
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleCardClick(i);
+        });
+
+        nextList.appendChild(item);
+    });
+}
+
+// ================= SAVE / LIBRARY =================
+function toggleSave() {
+    if (currentVideoIndex === -1) return;
+
+    const idx = currentVideoIndex;
+    const pos = userData.saved.indexOf(idx);
+
+    if (pos === -1) {
+        userData.saved.push(idx);
+        showToast("Video disimpan ke Library", false);
+    } else {
+        userData.saved.splice(pos, 1);
+        showToast("Video dihapus dari Library", false);
+    }
+
+    saveUserData(userData);
+    updateSaveButton();
+}
+
+function updateSaveButton() {
+    const btn = document.getElementById("btnSave");
+    if (!btn) return;
+
+    const isSaved = userData.saved.includes(currentVideoIndex);
+    btn.classList.toggle("saved", isSaved);
+    btn.innerHTML = isSaved
+        ? '<i class="fas fa-bookmark"></i> Tersimpan'
+        : '<i class="far fa-bookmark"></i> Simpan';
+}
+
+// ================= PREMIUM =================
+function openPremiumModal() {
+    premiumModal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closePremiumModal() {
+    premiumModal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function showBlockedModal() {
+    blockedModal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeBlockedModal() {
+    blockedModal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function subscribePlan(plan) {
+    if (plan === "basic") return;
+
+    const planNames = { silver: "Silver", gold: "Gold", platinum: "Platinum" };
+    userData.plan = plan;
+    saveUserData(userData);
+
+    closePremiumModal();
+    updatePlanDisplay();
+    showToast(`Berlangganan ${planNames[plan]} berhasil! Selamat menonton 🎉`, true);
+}
+
+function updatePlanDisplay() {
+    const display = document.getElementById("planDisplay");
+    const status = document.getElementById("planStatus");
+    if (!display) return;
+
+    const planNames = { basic: "Basic (Gratis)", silver: "Silver", gold: "Gold", platinum: "Platinum" };
+    display.textContent = planNames[userData.plan];
+
+    if (status) {
+        status.classList.toggle("is-premium", userData.plan !== "basic");
+    }
+
+    // Update semua plan button text kalau sudah subscribed
+    document.querySelectorAll(".plan-btn[data-plan]").forEach(btn => {
+        if (btn.dataset.plan === userData.plan) {
+            btn.textContent = "Paket Saat Ini";
+            btn.style.opacity = "0.5";
+            btn.style.pointerEvents = "none";
+        } else {
+            const name = planNames[btn.dataset.plan];
+            btn.textContent = `Pilih ${name}`;
+            btn.style.opacity = "1";
+            btn.style.pointerEvents = "auto";
+        }
+    });
+}
+
+// ================= TOAST =================
+function showToast(message, isGold) {
+    toastMsg.textContent = message;
+    toast.classList.toggle("toast-gold", !!isGold);
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+</script>
+	<script src="script.js"></script>
+</body>
+</html>
